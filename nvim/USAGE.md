@@ -79,6 +79,7 @@ Toggleable terminal instances that persist in the background. Each terminal keep
 | `<leader>tw` | Spin up a new terminal (next available number) |
 | `<leader>ts` | Select terminal from a list |
 | `<Esc>` (in terminal) | Exit terminal mode (back to normal mode) |
+| `<Esc><Esc>` (in terminal) | Send Esc to the terminal app (e.g. dismiss popups in opencode, htop, etc.) |
 
 Each number is a separate, persistent terminal. Use them to run different servers:
 - `<leader>tt` — frontend dev server
