@@ -9,6 +9,8 @@ vim.opt.smartindent = true
 vim.opt.signcolumn = "yes"
 vim.opt.updatetime = 250
 vim.opt.termguicolors = true
+vim.opt.clipboard = "unnamedplus"  -- yank/paste uses system clipboard
+vim.opt.ttimeoutlen = 5            -- near-instant Esc response
 
 -- Auto-cd to git root when entering a buffer (works with Oil and regular files)
 vim.api.nvim_create_autocmd("BufEnter", {
@@ -327,9 +329,8 @@ Terminal._display_name = function(self)
   return orig_display_name(self)
 end
 
--- Terminal mode: single Esc exits to normal mode, double Esc sends Esc to the terminal app
-vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
-vim.keymap.set("t", "<Esc><Esc>", [[<Esc>]], { desc = "Send Esc to terminal app" })
+-- Terminal mode: Esc passes through to terminal app, double-Esc exits to normal mode
+vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 vim.keymap.set("t", "<C-h>", [[<C-\><C-n><C-w>h]], { desc = "Terminal: move to left split" })
 vim.keymap.set("t", "<C-j>", [[<C-\><C-n><C-w>j]], { desc = "Terminal: move to below split" })
 vim.keymap.set("t", "<C-k>", [[<C-\><C-n><C-w>k]], { desc = "Terminal: move to above split" })

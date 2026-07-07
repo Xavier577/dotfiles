@@ -70,9 +70,22 @@ ZSH_THEME="ultima"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
+plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
+
+# Lazy-load heavy plugins (deferred until first prompt renders)
+function _lazy_load_plugins() {
+  [ -f "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && \
+    source "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  [ -f "$ZSH_CUSTOM/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
+    source "$ZSH_CUSTOM/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+  unfunction _lazy_load_plugins
+}
+
+# Defer loading until after prompt is drawn (zsh-defer pattern)
+zmodload zsh/sched
+sched +0 _lazy_load_plugins
 
 # User configuration
 
