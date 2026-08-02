@@ -71,7 +71,7 @@ backup_and_link "$DOTFILES/tmux.conf"   "$HOME/.tmux.conf"
 # ---------- 5. Install CLI tools ----------
 echo ""
 echo "📦 Installing CLI tools via Homebrew..."
-for pkg in neovim tmux ripgrep fd tree-sitter-cli node go; do
+for pkg in neovim tmux ripgrep fd tree-sitter-cli node go llvm rust rust-analyzer ruff; do
   if brew list "$pkg" >/dev/null 2>&1; then
     echo "  ✓ $pkg"
   else
@@ -124,6 +124,14 @@ else
   echo "  ✓ vscode-langservers-extracted"
 fi
 
+# pyright (Python type analysis; Ruff provides formatting and linting)
+if ! command -v pyright-langserver >/dev/null 2>&1; then
+  echo "  ⬇  pyright"
+  npm install -g pyright >/dev/null
+else
+  echo "  ✓ pyright"
+fi
+
 # ---------- 5. Install Neovim plugins ----------
 echo ""
 echo "🔌 Installing Neovim plugins..."
@@ -155,4 +163,4 @@ echo ""
 echo "Next steps:"
 echo "  1. Open a new terminal (so PATH picks up ~/go/bin)"
 echo "  2. Launch nvim — treesitter parsers will compile on first run (~30s)"
-echo "  3. Open a .go or .ts file to verify LSP attaches"
+echo "  3. Open a supported source file to verify LSP attaches"
