@@ -166,8 +166,11 @@ Built-in Neovim LSP — no `nvim-lspconfig` needed. Servers attach automatically
 | TypeScript / JavaScript | `ts_ls` |
 | YAML | `yaml-language-server` |
 | JSON | `vscode-json-language-server` |
+| C / C++ | `clangd` |
+| Rust | `rust-analyzer` + `rustfmt` |
+| Python | `pyright` + `ruff` |
 
-YAML and JSON include **SchemaStore** integration — Kubernetes manifests, GitHub Actions, `docker-compose.yml`, `package.json`, `tsconfig.json`, etc. get full intellisense automatically.
+YAML and JSON include **SchemaStore** integration — Kubernetes manifests, GitHub Actions, `docker-compose.yml`, `package.json`, `tsconfig.json`, etc. get full intellisense automatically. Formatting uses clangd for C/C++, rustfmt through rust-analyzer for Rust, and Ruff for Python.
 
 ### Keybinds
 

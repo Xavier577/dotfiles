@@ -1,6 +1,6 @@
 # Neovim Configuration
 
-A minimal, plugin-light Neovim configuration for **Go** and **TypeScript/JavaScript** development with first-class git integration, markdown rendering, and a file explorer that feels like Vim.
+A minimal, plugin-light Neovim configuration for **Go**, **TypeScript/JavaScript**, **C/C++**, **Rust**, and **Python** development with first-class git integration, markdown rendering, and a file explorer that feels like Vim.
 
 > **Leader key:** `Space`
 
@@ -34,6 +34,10 @@ A minimal, plugin-light Neovim configuration for **Go** and **TypeScript/JavaScr
 | typescript-language-server | `npm install -g typescript typescript-language-server` |
 | yaml-language-server | `npm install -g yaml-language-server` |
 | vscode-json-language-server | `npm install -g vscode-langservers-extracted` |
+| clangd and clang-format | `brew install llvm` |
+| Rust, rust-analyzer, and rustfmt | `brew install rust rust-analyzer` |
+| Pyright | `npm install -g pyright` |
+| Ruff (Python formatter/linter) | `brew install ruff` |
 
 ## Install
 

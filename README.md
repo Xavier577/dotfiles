@@ -49,9 +49,9 @@ The installer will:
 1. Install Homebrew if missing
 2. Install **oh-my-zsh** + the **ultima** theme
 3. Symlink the configs into `$HOME` (existing files backed up to `*.backup`)
-4. Install CLI deps: `neovim tmux ripgrep fd tree-sitter node go`
+4. Install CLI deps: `neovim tmux ripgrep fd tree-sitter node go llvm rust rust-analyzer ruff`
 5. Install **iTerm2** (terminal emulator)
-6. Install language servers: `gopls`, `typescript-language-server`
+6. Install language servers for Go, TypeScript/JavaScript, YAML, JSON, C/C++, Rust, and Python
 7. Clone all Neovim plugins to `~/.local/share/nvim/site/pack/plugins/start/`
 
 After install, open a new terminal and launch `nvim`. Treesitter parsers compile on first run (~30s).

@@ -220,11 +220,94 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- C / C++ LSP (clangd also provides formatting)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "c", "cpp" },
+  callback = function()
+    local clangd = vim.fn.exepath("clangd")
+    if clangd == "" and vim.fn.executable("brew") == 1 then
+      clangd = vim.fs.joinpath(vim.fn.trim(vim.fn.system({ "brew", "--prefix", "llvm" })), "bin", "clangd")
+    end
+
+    vim.lsp.start({
+      name = "clangd",
+      cmd = { clangd ~= "" and clangd or "clangd", "--background-index", "--clang-tidy" },
+      root_dir = vim.fs.root(0, { "compile_commands.json", "compile_flags.txt", ".clangd", ".git" })
+        or vim.fn.getcwd(),
+      capabilities = require("blink.cmp").get_lsp_capabilities(),
+    })
+  end,
+})
+
+-- Rust LSP (formatting is provided through rustfmt)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "rust",
+  callback = function()
+    vim.lsp.start({
+      name = "rust_analyzer",
+      cmd = { "rust-analyzer" },
+      root_dir = vim.fs.root(0, { "Cargo.toml", "rust-project.json", ".git" }) or vim.fn.getcwd(),
+      capabilities = require("blink.cmp").get_lsp_capabilities(),
+    })
+  end,
+})
+
+-- Python type analysis and formatting/linting
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "python",
+  callback = function()
+    local root_dir = vim.fs.root(0, {
+      "pyproject.toml",
+      "setup.py",
+      "setup.cfg",
+      "requirements.txt",
+      ".git",
+    }) or vim.fn.getcwd()
+    local capabilities = require("blink.cmp").get_lsp_capabilities()
+
+    vim.lsp.start({
+      name = "pyright",
+      cmd = { "pyright-langserver", "--stdio" },
+      root_dir = root_dir,
+      capabilities = capabilities,
+    })
+
+    vim.lsp.start({
+      name = "ruff",
+      cmd = { "ruff", "server" },
+      root_dir = root_dir,
+      capabilities = capabilities,
+    })
+  end,
+})
+
 -- Treesitter: install parsers and enable highlighting
-require("nvim-treesitter").install({ "markdown", "markdown_inline", "go", "typescript", "tsx", "javascript" })
+require("nvim-treesitter").install({
+  "markdown",
+  "markdown_inline",
+  "go",
+  "typescript",
+  "tsx",
+  "javascript",
+  "c",
+  "cpp",
+  "rust",
+  "python",
+})
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "markdown", "go", "typescript", "typescriptreact", "javascript", "javascriptreact" },
+  pattern = {
+    "markdown",
+    "go",
+    "typescript",
+    "typescriptreact",
+    "javascript",
+    "javascriptreact",
+    "c",
+    "cpp",
+    "rust",
+    "python",
+  },
   callback = function()
     pcall(vim.treesitter.start)
   end,
